@@ -34,6 +34,21 @@ class Listing(BaseModel):
     image_url: str
 
 
+class Bid(BaseModel):
+    """A single placed bid, kept for listing history."""
+
+    model_config = ConfigDict(
+        populate_by_name=True,
+        alias_generator=to_camel,
+    )
+
+    id: str
+    listing_id: str
+    bidder: str
+    amount: float
+    created_at: str
+
+
 class BidRequest(BaseModel):
     bidder: str
     amount: float
@@ -51,6 +66,8 @@ _data_file = Path(__file__).parent / "data" / "listings.json"
 listings: list[Listing] = [
     Listing(**item) for item in json.loads(_data_file.read_text())
 ]
+# Bid history keyed by listing id (newest last)
+bids_by_listing: dict[str, list[Bid]] = {listing.id: [] for listing in listings}
 
 # ============================================================
 # App
@@ -99,6 +116,7 @@ def create_listing(body: CreateListingRequest):
         image_url="",
     )
     listings.append(listing)
+    bids_by_listing[listing.id] = []
     return listing
 
 
@@ -112,6 +130,18 @@ def get_listing(listing_id: str):
     if listing is None:
         raise HTTPException(status_code=404, detail="Listing not found")
     return listing
+
+
+@app.get(
+    "/api/listings/{listing_id}/bids",
+    response_model=list[Bid],
+    response_model_by_alias=True,
+)
+def get_bids(listing_id: str):
+    listing = next((l for l in listings if l.id == listing_id), None)
+    if listing is None:
+        raise HTTPException(status_code=404, detail="Listing not found")
+    return bids_by_listing.get(listing_id, [])
 
 
 @app.post(
@@ -144,7 +174,17 @@ def place_bid(listing_id: str, bid: BidRequest):
             detail=f"Bid must be greater than the current bid of ${listing.current_bid:,.0f}",
         )
 
+    bidder = bid.bidder.strip()
     listing.current_bid = bid.amount
-    listing.current_bidder = bid.bidder.strip()
+    listing.current_bidder = bidder
+
+    record = Bid(
+        id=str(uuid.uuid4()),
+        listing_id=listing_id,
+        bidder=bidder,
+        amount=bid.amount,
+        created_at=datetime.now(timezone.utc).isoformat(),
+    )
+    bids_by_listing.setdefault(listing_id, []).append(record)
 
     return listing
