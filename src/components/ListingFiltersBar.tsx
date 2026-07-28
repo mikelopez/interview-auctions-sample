@@ -5,9 +5,22 @@ import type { ListingFilters } from "../types";
 const CATEGORIES = ["tractor", "combine", "implement", "attachment"] as const;
 const STATUSES = ["active", "closed", "pending"] as const;
 
+const DEFAULT_FILTERS: ListingFilters = { sort: "default" };
+
 interface Props {
 	filters: ListingFilters;
 	onChange: (filters: ListingFilters) => void;
+}
+
+function isFiltersActive(filters: ListingFilters, titleInput: string): boolean {
+	return Boolean(
+		titleInput.trim() ||
+			filters.category ||
+			filters.status ||
+			(filters.minPrice !== undefined && filters.minPrice !== "") ||
+			(filters.maxPrice !== undefined && filters.maxPrice !== "") ||
+			(filters.sort && filters.sort !== "default"),
+	);
 }
 
 export default function ListingFiltersBar({ filters, onChange }: Props) {
@@ -51,8 +64,28 @@ export default function ListingFiltersBar({ filters, onChange }: Props) {
 		onChange({ ...filters, ...partial });
 	};
 
+	const handleReset = () => {
+		setTitleInput("");
+		setSuggestions([]);
+		onChange({ ...DEFAULT_FILTERS });
+	};
+
+	const canReset = isFiltersActive(filters, titleInput);
+
 	return (
 		<div className="listing-filters">
+			<div className="listing-filters__header">
+				<span className="listing-filters__heading">Filters</span>
+				<button
+					type="button"
+					className="listing-filters__reset"
+					disabled={!canReset}
+					onClick={handleReset}
+				>
+					Reset
+				</button>
+			</div>
+
 			<label className="listing-filters__field listing-filters__field--grow">
 				<span>Title</span>
 				<input
@@ -105,37 +138,41 @@ export default function ListingFiltersBar({ filters, onChange }: Props) {
 				</select>
 			</label>
 
-			<label className="listing-filters__field">
-				<span>Min price</span>
-				<input
-					type="number"
-					min={0}
-					step={100}
-					placeholder="0"
-					value={filters.minPrice ?? ""}
-					onChange={(e) =>
-						patch({
-							minPrice: e.target.value === "" ? "" : Number(e.target.value),
-						})
-					}
-				/>
-			</label>
-
-			<label className="listing-filters__field">
-				<span>Max price</span>
-				<input
-					type="number"
-					min={0}
-					step={100}
-					placeholder="Any"
-					value={filters.maxPrice ?? ""}
-					onChange={(e) =>
-						patch({
-							maxPrice: e.target.value === "" ? "" : Number(e.target.value),
-						})
-					}
-				/>
-			</label>
+			<div className="listing-filters__price">
+				<label className="listing-filters__field">
+					<span>Min price</span>
+					<input
+						type="number"
+						min={0}
+						step={100}
+						placeholder="0"
+						value={filters.minPrice ?? ""}
+						onChange={(e) =>
+							patch({
+								minPrice: e.target.value === "" ? "" : Number(e.target.value),
+							})
+						}
+					/>
+				</label>
+				<span className="listing-filters__price-sep" aria-hidden="true">
+					–
+				</span>
+				<label className="listing-filters__field">
+					<span>Max price</span>
+					<input
+						type="number"
+						min={0}
+						step={100}
+						placeholder="Any"
+						value={filters.maxPrice ?? ""}
+						onChange={(e) =>
+							patch({
+								maxPrice: e.target.value === "" ? "" : Number(e.target.value),
+							})
+						}
+					/>
+				</label>
+			</div>
 
 			<label className="listing-filters__field">
 				<span>Sort</span>
