@@ -121,6 +121,14 @@ export default function ListingCard({ listing, isSelected, onClick }: Props) {
 				<h3 className="listing-card__title">{listing.title}</h3>
 				<div className="listing-card__bid">
 					Current bid: <strong>${listing.currentBid.toLocaleString()}</strong>
+					{listing.currentBidder ? (
+						<span className="listing-card__bidder">
+							{" "}
+							by {listing.currentBidder}
+						</span>
+					) : (
+						<span className="listing-card__bidder"> · No bids yet</span>
+					)}
 				</div>
 				<div
 					className={[
