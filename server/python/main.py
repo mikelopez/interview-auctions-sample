@@ -145,6 +145,8 @@ def get_listings(
         filtered = [l for l in filtered if l.status == status]
 
     if sort == "ending_soon":
+        # Ending soon only applies to auctions that haven't ended.
+        filtered = [l for l in filtered if l.status != "closed"]
         filtered.sort(key=lambda l: l.ends_at)
 
     total = len(filtered)
