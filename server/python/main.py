@@ -1,10 +1,11 @@
 import json
+import math
 import uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Literal, Optional
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, ConfigDict
 from pydantic.alias_generators import to_camel
@@ -58,6 +59,19 @@ class CreateListingRequest(BaseModel):
     title: str
 
 
+class PaginatedListings(BaseModel):
+    model_config = ConfigDict(
+        populate_by_name=True,
+        alias_generator=to_camel,
+    )
+
+    items: list[Listing]
+    page: int
+    amount: int
+    total: int
+    total_pages: int
+
+
 # ============================================================
 # In-memory store — seeded from data/listings.json
 # ============================================================
@@ -86,11 +100,90 @@ app.add_middleware(
 
 @app.get(
     "/api/listings",
-    response_model=list[Listing],
+    response_model=PaginatedListings,
     response_model_by_alias=True,
 )
-def get_listings():
-    return listings
+def get_listings(
+    page: int = Query(1, ge=1, description="Page number (1-based)"),
+    amount: int = Query(10, ge=1, le=100, description="Items per page"),
+    category: Optional[Literal["tractor", "combine", "implement", "attachment"]] = Query(
+        None
+    ),
+    title: Optional[str] = Query(None, description="Case-insensitive title substring"),
+    min_price: Optional[float] = Query(
+        None, alias="minPrice", ge=0, description="Minimum starting price"
+    ),
+    max_price: Optional[float] = Query(
+        None, alias="maxPrice", ge=0, description="Maximum starting price"
+    ),
+    status: Optional[Literal["active", "closed", "pending"]] = Query(None),
+    sort: Literal["default", "ending_soon"] = Query(
+        "default", description="ending_soon sorts by ends_at ascending"
+    ),
+):
+    if min_price is not None and max_price is not None and min_price > max_price:
+        raise HTTPException(
+            status_code=400, detail="minPrice cannot be greater than maxPrice"
+        )
+
+    filtered = list(listings)
+
+    if category is not None:
+        filtered = [l for l in filtered if l.category == category]
+
+    if title and title.strip():
+        needle = title.strip().lower()
+        filtered = [l for l in filtered if needle in l.title.lower()]
+
+    if min_price is not None:
+        filtered = [l for l in filtered if l.starting_price >= min_price]
+
+    if max_price is not None:
+        filtered = [l for l in filtered if l.starting_price <= max_price]
+
+    if status is not None:
+        filtered = [l for l in filtered if l.status == status]
+
+    if sort == "ending_soon":
+        filtered.sort(key=lambda l: l.ends_at)
+
+    total = len(filtered)
+    total_pages = math.ceil(total / amount) if total > 0 else 0
+
+    if total_pages == 0:
+        page = 1
+    elif page > total_pages:
+        page = total_pages
+
+    start = (page - 1) * amount
+    end = start + amount
+
+    return PaginatedListings(
+        items=filtered[start:end],
+        page=page,
+        amount=amount,
+        total=total,
+        total_pages=total_pages,
+    )
+
+
+@app.get("/api/listings/titles")
+def get_title_suggestions(
+    q: str = Query("", description="Title autocomplete query"),
+):
+    needle = q.strip().lower()
+    if not needle:
+        return []
+
+    seen: set[str] = set()
+    suggestions: list[str] = []
+    for listing in listings:
+        if needle in listing.title.lower() and listing.title not in seen:
+            seen.add(listing.title)
+            suggestions.append(listing.title)
+            if len(suggestions) >= 10:
+                break
+    return suggestions
 
 
 @app.post(
