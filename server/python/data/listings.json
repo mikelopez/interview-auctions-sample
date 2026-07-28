@@ -7,8 +7,8 @@
 		"starting_price": 185000,
 		"current_bid": 185000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-11T12:00:00.000Z",
+		"status": "closed",
+		"ends_at": "2026-07-26T16:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2019+John+Deere+8R+340+Tractor"
 	},
 	{
@@ -19,8 +19,8 @@
 		"starting_price": 320000,
 		"current_bid": 320000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-09T12:00:00.000Z",
+		"status": "closed",
+		"ends_at": "2026-07-26T22:30:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2021+Case+IH+Axial-Flow+250+Combine"
 	},
 	{
@@ -31,8 +31,8 @@
 		"starting_price": 45000,
 		"current_bid": 45000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-13T12:00:00.000Z",
+		"status": "closed",
+		"ends_at": "2026-07-27T14:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2018+Kubota+SVL75-2+Skid+Steer"
 	},
 	{
@@ -43,8 +43,8 @@
 		"starting_price": 28000,
 		"current_bid": 28000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-08T12:00:00.000Z",
+		"status": "closed",
+		"ends_at": "2026-07-27T20:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2020+Kinze+1050+Grain+Cart"
 	},
 	{
@@ -55,8 +55,8 @@
 		"starting_price": 4200,
 		"current_bid": 4200,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-15T12:00:00.000Z",
+		"status": "closed",
+		"ends_at": "2026-07-28T15:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=Frontier+RC2060+Rotary+Cutter"
 	},
 	{
@@ -68,7 +68,7 @@
 		"current_bid": 72000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-10T12:00:00.000Z",
+		"ends_at": "2026-07-28T22:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2017+New+Holland+T6.180+Tractor"
 	},
 	{
@@ -80,7 +80,7 @@
 		"current_bid": 38500,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-12T12:00:00.000Z",
+		"ends_at": "2026-07-29T04:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2022+Landoll+7431+Field+Cultivator"
 	},
 	{
@@ -91,8 +91,8 @@
 		"starting_price": 52000,
 		"current_bid": 52000,
 		"current_bidder": null,
-		"status": "closed",
-		"ends_at": "2026-04-05T12:00:00.000Z",
+		"status": "active",
+		"ends_at": "2026-07-29T16:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2016+MacDon+FD75+Draper+Header"
 	},
 	{
@@ -104,7 +104,7 @@
 		"current_bid": 54000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-16T12:00:00.000Z",
+		"ends_at": "2026-07-29T22:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2015%20Massey%20Ferguson%207726%20Tractor"
 	},
 	{
@@ -116,7 +116,7 @@
 		"current_bid": 410000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-18T12:00:00.000Z",
+		"ends_at": "2026-07-30T16:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2020%20Claas%20Lexion%207500%20Combine"
 	},
 	{
@@ -128,7 +128,7 @@
 		"current_bid": 62000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-14T12:00:00.000Z",
+		"ends_at": "2026-07-30T20:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2019%20Great%20Plains%203S-4000HD%20Drill"
 	},
 	{
@@ -140,7 +140,7 @@
 		"current_bid": 58500,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-20T12:00:00.000Z",
+		"ends_at": "2026-07-31T14:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2023%20Bobcat%20S770%20Skid%20Steer"
 	},
 	{
@@ -152,7 +152,7 @@
 		"current_bid": 48000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-17T12:00:00.000Z",
+		"ends_at": "2026-07-31T18:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=John%20Deere%20612C%20Corn%20Head"
 	},
 	{
@@ -164,7 +164,7 @@
 		"current_bid": 125000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-19T12:00:00.000Z",
+		"ends_at": "2026-08-01T16:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2014%20Fendt%20936%20Vario%20Tractor"
 	},
 	{
@@ -175,8 +175,8 @@
 		"starting_price": 215000,
 		"current_bid": 215000,
 		"current_bidder": null,
-		"status": "pending",
-		"ends_at": "2026-04-22T12:00:00.000Z",
+		"status": "active",
+		"ends_at": "2026-08-01T22:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2018%20Gleaner%20S97%20Combine"
 	},
 	{
@@ -188,7 +188,7 @@
 		"current_bid": 72000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-21T12:00:00.000Z",
+		"ends_at": "2026-08-02T15:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2021%20Kuhn%20Krause%20Excelerator%208005"
 	},
 	{
@@ -200,7 +200,7 @@
 		"current_bid": 6500,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-15T18:00:00.000Z",
+		"ends_at": "2026-08-02T19:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=Westendorf%20TA-26%20Loader"
 	},
 	{
@@ -212,7 +212,7 @@
 		"current_bid": 148000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-23T12:00:00.000Z",
+		"ends_at": "2026-08-03T14:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2016%20Case%20IH%20Magnum%20340%20Tractor"
 	},
 	{
@@ -224,7 +224,7 @@
 		"current_bid": 35500,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-16T18:00:00.000Z",
+		"ends_at": "2026-08-03T20:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2022%20Unverferth%201110%20Grain%20Cart"
 	},
 	{
@@ -235,8 +235,8 @@
 		"starting_price": 98000,
 		"current_bid": 98000,
 		"current_bidder": null,
-		"status": "closed",
-		"ends_at": "2026-04-04T12:00:00.000Z",
+		"status": "active",
+		"ends_at": "2026-08-04T16:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2013%20Challenger%20MT765C%20Tractor"
 	},
 	{
@@ -248,7 +248,7 @@
 		"current_bid": 295000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-24T12:00:00.000Z",
+		"ends_at": "2026-08-04T21:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2020%20New%20Holland%20CR8.90%20Combine"
 	},
 	{
@@ -260,7 +260,7 @@
 		"current_bid": 3800,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-18T18:00:00.000Z",
+		"ends_at": "2026-08-05T14:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=Yetter%202967%20Magnum%20Residue%20Manager"
 	},
 	{
@@ -272,7 +272,7 @@
 		"current_bid": 89000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-25T12:00:00.000Z",
+		"ends_at": "2026-08-05T17:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2019%20Horsch%20Joker%20RT%2040"
 	},
 	{
@@ -284,7 +284,7 @@
 		"current_bid": 95000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-14T18:00:00.000Z",
+		"ends_at": "2026-08-05T20:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2008%20John%20Deere%209770%20STS%20Combine"
 	},
 	{
@@ -296,7 +296,7 @@
 		"current_bid": 112000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-26T12:00:00.000Z",
+		"ends_at": "2026-08-05T23:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2021%20Kubota%20M7-172%20Tractor"
 	},
 	{
@@ -307,8 +307,8 @@
 		"starting_price": 18500,
 		"current_bid": 18500,
 		"current_bidder": null,
-		"status": "pending",
-		"ends_at": "2026-04-27T12:00:00.000Z",
+		"status": "active",
+		"ends_at": "2026-08-01T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=Brent%201084%20Grain%20Cart"
 	},
 	{
@@ -320,7 +320,7 @@
 		"current_bid": 68000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-19T18:00:00.000Z",
+		"ends_at": "2026-08-02T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2017%20AGCO%20DT225B%20Tractor"
 	},
 	{
@@ -332,7 +332,7 @@
 		"current_bid": 175000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-28T12:00:00.000Z",
+		"ends_at": "2026-07-30T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2023%20Case%20IH%202166%20Early%20Riser%20Planter"
 	},
 	{
@@ -344,7 +344,7 @@
 		"current_bid": 24000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-20T18:00:00.000Z",
+		"ends_at": "2026-08-03T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=MacDon%20R216%20Rotary%20Disc%20Header"
 	},
 	{
@@ -355,8 +355,8 @@
 		"starting_price": 165000,
 		"current_bid": 165000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-29T12:00:00.000Z",
+		"status": "pending",
+		"ends_at": "2026-08-04T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2015%20Versatile%204WD%20550%20Tractor"
 	},
 	{
@@ -367,8 +367,8 @@
 		"starting_price": 41000,
 		"current_bid": 41000,
 		"current_bidder": null,
-		"status": "active",
-		"ends_at": "2026-04-21T18:00:00.000Z",
+		"status": "pending",
+		"ends_at": "2026-08-05T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2020%20Lemken%20Rubin%2012%20Disc%20Harrow"
 	},
 	{
@@ -380,7 +380,7 @@
 		"current_bid": 14500,
 		"current_bidder": null,
 		"status": "closed",
-		"ends_at": "2026-04-03T12:00:00.000Z",
+		"ends_at": "2026-07-27T12:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2012%20John%20Deere%20568%20Baler"
 	},
 	{
@@ -392,7 +392,7 @@
 		"current_bid": 78000,
 		"current_bidder": null,
 		"status": "active",
-		"ends_at": "2026-04-30T12:00:00.000Z",
+		"ends_at": "2026-08-05T18:30:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2022%20Caterpillar%20289D3%20Compact%20Track%20Loader"
 	}
 ]

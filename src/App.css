@@ -308,10 +308,16 @@ body {
 	font-size: 0.75rem;
 	color: #2596be;
 	font-weight: 500;
+	font-variant-numeric: tabular-nums;
 }
 
 .listing-card__time--ended {
 	color: #999;
+}
+
+.listing-card__time--urgent {
+	color: #c0392b;
+	font-weight: 700;
 }
 
 /* ============================================================
