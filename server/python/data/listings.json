@@ -67,7 +67,7 @@
 		"starting_price": 72000,
 		"current_bid": 72000,
 		"current_bidder": null,
-		"status": "active",
+		"status": "closed",
 		"ends_at": "2026-07-28T22:00:00.000Z",
 		"image_url": "https://placehold.co/400x300?text=2017+New+Holland+T6.180+Tractor"
 	},

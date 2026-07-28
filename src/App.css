@@ -304,6 +304,11 @@ body {
 	margin-bottom: 4px;
 }
 
+.listing-card__bidder {
+	color: #666;
+	font-weight: 400;
+}
+
 .listing-card__time {
 	font-size: 0.75rem;
 	color: #2596be;
