@@ -1,4 +1,5 @@
 import BidForm from "./BidForm";
+import BidHistory from "./BidHistory";
 import type { Listing } from "../types";
 
 interface Props {
@@ -63,6 +64,7 @@ export default function ListingDetail({ listing, onBidSuccess }: Props) {
 			{listing.status === "active" && (
 				<BidForm listing={listing} onBidSuccess={onBidSuccess} />
 			)}
+			<BidHistory listing={listing} />
 		</div>
 	);
 }

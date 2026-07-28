@@ -396,6 +396,75 @@ body {
 }
 
 /* ============================================================
+   Bid history
+   ============================================================ */
+.bid-history {
+	background: #fff;
+	border: 1px solid #e5e5e5;
+	border-radius: 8px;
+	padding: 20px;
+	margin-top: 16px;
+}
+
+.bid-history__title {
+	font-size: 1rem;
+	font-weight: 600;
+	margin-bottom: 14px;
+	color: #1a1a1a;
+}
+
+.bid-history__empty {
+	font-size: 0.9rem;
+	color: #777;
+}
+
+.bid-history__list {
+	list-style: none;
+}
+
+.bid-history__row {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 0;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.bid-history__row:last-child {
+	border-bottom: none;
+	padding-bottom: 0;
+}
+
+.bid-history__row:first-child {
+	padding-top: 0;
+}
+
+.bid-history__bidder {
+	font-size: 0.95rem;
+	font-weight: 500;
+	color: #1a1a1a;
+}
+
+.bid-history__meta {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-end;
+	gap: 2px;
+}
+
+.bid-history__amount {
+	font-size: 0.95rem;
+	font-weight: 700;
+	color: #0d3d52;
+}
+
+.bid-history__time {
+	font-size: 0.75rem;
+	color: #888;
+}
+
+/* ============================================================
    States
    ============================================================ */
 .state-message {

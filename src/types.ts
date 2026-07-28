@@ -10,3 +10,11 @@ export interface Listing {
 	endsAt: string;
 	imageUrl: string;
 }
+
+export interface Bid {
+	id: string;
+	listingId: string;
+	bidder: string;
+	amount: number;
+	createdAt: string;
+}
