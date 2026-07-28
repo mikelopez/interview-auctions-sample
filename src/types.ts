@@ -18,3 +18,24 @@ export interface Bid {
 	amount: number;
 	createdAt: string;
 }
+
+export interface PaginatedListings {
+	items: Listing[];
+	page: number;
+	amount: number;
+	total: number;
+	totalPages: number;
+}
+
+export type ListingCategory = Listing["category"];
+export type ListingStatus = Listing["status"];
+export type ListingSort = "default" | "ending_soon";
+
+export interface ListingFilters {
+	category?: ListingCategory | "";
+	title?: string;
+	minPrice?: number | "";
+	maxPrice?: number | "";
+	status?: ListingStatus | "";
+	sort?: ListingSort;
+}

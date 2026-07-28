@@ -1,8 +1,45 @@
-import type { Bid, Listing } from "../types";
+import type {
+	Bid,
+	Listing,
+	ListingFilters,
+	PaginatedListings,
+} from "../types";
 
-export async function getListings(): Promise<Listing[]> {
-	const res = await fetch("/api/listings");
-	if (!res.ok) throw new Error("Failed to fetch listings");
+export async function getListings(
+	page = 1,
+	amount = 10,
+	filters: ListingFilters = {},
+): Promise<PaginatedListings> {
+	const params = new URLSearchParams({
+		page: String(page),
+		amount: String(amount),
+	});
+
+	if (filters.category) params.set("category", filters.category);
+	if (filters.title?.trim()) params.set("title", filters.title.trim());
+	if (filters.minPrice !== undefined && filters.minPrice !== "") {
+		params.set("minPrice", String(filters.minPrice));
+	}
+	if (filters.maxPrice !== undefined && filters.maxPrice !== "") {
+		params.set("maxPrice", String(filters.maxPrice));
+	}
+	if (filters.status) params.set("status", filters.status);
+	if (filters.sort && filters.sort !== "default") {
+		params.set("sort", filters.sort);
+	}
+
+	const res = await fetch(`/api/listings?${params}`);
+	if (!res.ok) {
+		const body = await res.json().catch(() => ({}));
+		throw new Error(body.detail || body.error || "Failed to fetch listings");
+	}
+	return res.json();
+}
+
+export async function getTitleSuggestions(q: string): Promise<string[]> {
+	const params = new URLSearchParams({ q });
+	const res = await fetch(`/api/listings/titles?${params}`);
+	if (!res.ok) throw new Error("Failed to fetch title suggestions");
 	return res.json();
 }
 

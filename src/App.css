@@ -110,6 +110,139 @@ body {
 }
 
 /* ============================================================
+   Listing filters
+   ============================================================ */
+.listing-filters {
+	display: grid;
+	grid-template-columns: 1.4fr 1fr 1fr;
+	gap: 10px;
+	margin-bottom: 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.listing-filters__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: #888;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.listing-filters__field--grow {
+	grid-column: 1 / -1;
+}
+
+.listing-filters__field input,
+.listing-filters__field select {
+	width: 100%;
+	padding: 6px 8px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: #1a1a1a;
+	background: #fff;
+	outline: none;
+}
+
+.listing-filters__field input:focus,
+.listing-filters__field select:focus {
+	border-color: #2596be;
+	box-shadow: 0 0 0 2px #2596be30;
+}
+
+/* ============================================================
+   Pagination controls
+   ============================================================ */
+.pagination-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 10px 14px;
+	margin-bottom: 16px;
+	padding-bottom: 14px;
+	border-bottom: 1px solid #e5e5e5;
+}
+
+.pagination-controls--bottom {
+	margin-top: 16px;
+	margin-bottom: 0;
+	padding-top: 14px;
+	padding-bottom: 0;
+	border-bottom: none;
+	border-top: 1px solid #e5e5e5;
+}
+
+.pagination-controls__field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	font-size: 0.7rem;
+	font-weight: 600;
+	color: #888;
+	text-transform: uppercase;
+	letter-spacing: 0.04em;
+}
+
+.pagination-controls__field select {
+	min-width: 64px;
+	padding: 6px 8px;
+	border: 1px solid #ccc;
+	border-radius: 5px;
+	font-size: 0.85rem;
+	font-weight: 500;
+	color: #1a1a1a;
+	background: #fff;
+	outline: none;
+}
+
+.pagination-controls__field select:focus {
+	border-color: #2596be;
+	box-shadow: 0 0 0 2px #2596be30;
+}
+
+.pagination-controls__meta {
+	flex: 1;
+	min-width: 120px;
+	font-size: 0.8rem;
+	color: #666;
+	padding-bottom: 6px;
+}
+
+.pagination-controls__nav {
+	display: flex;
+	gap: 6px;
+}
+
+.pagination-controls__nav button {
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: #2596be;
+	background: none;
+	border: 1px solid #2596be;
+	border-radius: 5px;
+	padding: 5px 10px;
+	cursor: pointer;
+	transition:
+		background 0.15s,
+		color 0.15s;
+}
+
+.pagination-controls__nav button:hover:not(:disabled) {
+	background: #2596be;
+	color: #fff;
+}
+
+.pagination-controls__nav button:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+/* ============================================================
    Listing grid
    ============================================================ */
 .listing-grid {
