@@ -527,6 +527,32 @@ body {
 	color: #0d3d52;
 }
 
+.listing-detail__countdown {
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: #2596be;
+}
+
+.listing-detail__countdown--urgent {
+	color: #c0392b;
+	font-weight: 700;
+}
+
+.listing-detail__countdown--ended {
+	color: #999;
+	font-weight: 600;
+}
+
+.listing-detail__ended-note {
+	margin-top: 16px;
+	padding: 12px 14px;
+	border-radius: 6px;
+	background: #f8d7da;
+	color: #721c24;
+	font-size: 0.9rem;
+	font-weight: 500;
+}
+
 /* ============================================================
    Bid form
    ============================================================ */
