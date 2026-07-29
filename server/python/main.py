@@ -236,7 +236,8 @@ def get_bids(listing_id: str):
     listing = next((l for l in listings if l.id == listing_id), None)
     if listing is None:
         raise HTTPException(status_code=404, detail="Listing not found")
-    return bids_by_listing.get(listing_id, [])
+    # Stored oldest-first; the endpoint contract is reverse chronological.
+    return list(reversed(bids_by_listing.get(listing_id, [])))
 
 
 @app.post(
