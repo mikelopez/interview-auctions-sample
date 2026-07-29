@@ -28,7 +28,7 @@ export default function BidHistory({ listing }: Props) {
 
 		getBids(listing.id)
 			.then((data) => {
-				if (!cancelled) setBids([...data].reverse());
+				if (!cancelled) setBids(data);
 			})
 			.catch((err) => {
 				if (!cancelled) {
